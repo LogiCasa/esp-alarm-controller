@@ -1,0 +1,26 @@
+# Personal configuration of an alarm controller. Normally ESPHome Builder creates this for you
+# when you click "Take Control" (with your own API key). To do it by hand:
+
+substitutions:
+  device_name: logicasa-alarm
+
+packages:
+  logicasa:
+    url: https://github.com/LogiCasa/esp-alarm-controller
+    ref: main                    # production: a release tag, for example v0.1.0
+    file: esp-alarm-ethernet.yaml
+    refresh: 1d
+
+api:
+  encryption:
+    key: !secret api_key         # your own key, see secrets.yaml.example
+
+# OTA updates use the same key as the API (ESPHome 2026.9 or newer).
+ota:
+  - platform: esphome
+    encryption:
+
+# Optional: the controller's address, if ESPHome Builder cannot find it by name
+# (the controller announces itself as <device_name>-<last 6 characters of its MAC address>).
+# ethernet:
+#   use_address: 192.168.1.60
