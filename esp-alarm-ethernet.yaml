@@ -1,12 +1,12 @@
 # GENERATED FILE - do not edit by hand.
 # Source: src/common.yaml + src/network-ethernet.yaml. Rebuild with: python tools/build_yaml.py
 #
-# Logi.casa Alarm Controller, ethernet variant, version 0.1.0.
+# Logi.casa Alarm Controller, ethernet variant, version 0.1.1.
 # All alarm logic (zones, delays, modes, sirens) is configured in Home Assistant with Alarmo.
 # Contains no private secrets. Your own API key is created when you take control in ESPHome Builder.
 
 substitutions:
-  project_version: "0.1.0"
+  project_version: "0.1.1"
   # Public factory key, only used until you "Take Control" in ESPHome Builder.
   factory_api_key: "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw="
   device_name: logicasa-alarm
@@ -69,217 +69,22 @@ i2c:
   frequency: 400kHz
 
 mcp23017:
-  - id: mcp1   # U9  - ZONE_01..16
+  - id: mcp1   # U9  - INPUT 01-08 (CN5) and 33-40 (CN4)
     address: 0x20
-  - id: mcp2   # U33 - ZONE_17..32
+  - id: mcp2   # U33 - INPUT 09-16 (CN16) and 41-48 (CN15)
     address: 0x21
-  - id: mcp3   # U50 - ZONE_33..48
+  - id: mcp3   # U50 - INPUT 17-24 (CN21) and 49-56 (CN20)
     address: 0x22
-  - id: mcp4   # U72 - ZONE_49..64
+  - id: mcp4   # U72 - INPUT 25-32 (CN24) and 57-64 (CN23)
     address: 0x23
-  - id: mcp5   # U13 - AUX_01..08 + RELAY_01..08
+  - id: mcp5   # U13 - INPUT 65-72 + RELAY 01-08
     address: 0x24
 
 binary_sensor:
-  # CN4 terminal 1 -> mcp1 GPB7  # GPx7, see note at the top
+  # INPUT 01 on the board: CN5 terminal 1 -> mcp1 GPA0
   - platform: gpio
-    name: "${prefix}_ZONE_01"
-    id: zone_01
-    pin:
-      mcp23xxx: mcp1
-      number: 15
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 2 -> mcp1 GPB6
-  - platform: gpio
-    name: "${prefix}_ZONE_02"
-    id: zone_02
-    pin:
-      mcp23xxx: mcp1
-      number: 14
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 3 -> mcp1 GPB5
-  - platform: gpio
-    name: "${prefix}_ZONE_03"
-    id: zone_03
-    pin:
-      mcp23xxx: mcp1
-      number: 13
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 4 -> mcp1 GPB4
-  - platform: gpio
-    name: "${prefix}_ZONE_04"
-    id: zone_04
-    pin:
-      mcp23xxx: mcp1
-      number: 12
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 5 -> mcp1 GPB3
-  - platform: gpio
-    name: "${prefix}_ZONE_05"
-    id: zone_05
-    pin:
-      mcp23xxx: mcp1
-      number: 11
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 6 -> mcp1 GPB2
-  - platform: gpio
-    name: "${prefix}_ZONE_06"
-    id: zone_06
-    pin:
-      mcp23xxx: mcp1
-      number: 10
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 7 -> mcp1 GPB1
-  - platform: gpio
-    name: "${prefix}_ZONE_07"
-    id: zone_07
-    pin:
-      mcp23xxx: mcp1
-      number: 9
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN4 terminal 8 -> mcp1 GPB0
-  - platform: gpio
-    name: "${prefix}_ZONE_08"
-    id: zone_08
-    pin:
-      mcp23xxx: mcp1
-      number: 8
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 1 -> mcp1 GPA7  # GPx7, see note at the top
-  - platform: gpio
-    name: "${prefix}_ZONE_09"
-    id: zone_09
-    pin:
-      mcp23xxx: mcp1
-      number: 7
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 2 -> mcp1 GPA6
-  - platform: gpio
-    name: "${prefix}_ZONE_10"
-    id: zone_10
-    pin:
-      mcp23xxx: mcp1
-      number: 6
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 3 -> mcp1 GPA5
-  - platform: gpio
-    name: "${prefix}_ZONE_11"
-    id: zone_11
-    pin:
-      mcp23xxx: mcp1
-      number: 5
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 4 -> mcp1 GPA4
-  - platform: gpio
-    name: "${prefix}_ZONE_12"
-    id: zone_12
-    pin:
-      mcp23xxx: mcp1
-      number: 4
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 5 -> mcp1 GPA3
-  - platform: gpio
-    name: "${prefix}_ZONE_13"
-    id: zone_13
-    pin:
-      mcp23xxx: mcp1
-      number: 3
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 6 -> mcp1 GPA2
-  - platform: gpio
-    name: "${prefix}_ZONE_14"
-    id: zone_14
-    pin:
-      mcp23xxx: mcp1
-      number: 2
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 7 -> mcp1 GPA1
-  - platform: gpio
-    name: "${prefix}_ZONE_15"
-    id: zone_15
-    pin:
-      mcp23xxx: mcp1
-      number: 1
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN5 terminal 8 -> mcp1 GPA0
-  - platform: gpio
-    name: "${prefix}_ZONE_16"
-    id: zone_16
+    name: "${prefix}_INPUT_01"
+    id: input_01
     pin:
       mcp23xxx: mcp1
       number: 0
@@ -289,194 +94,12 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN15 terminal 1 -> mcp2 GPB7  # GPx7, see note at the top
+  # INPUT 02 on the board: CN5 terminal 2 -> mcp1 GPA1
   - platform: gpio
-    name: "${prefix}_ZONE_17"
-    id: zone_17
+    name: "${prefix}_INPUT_02"
+    id: input_02
     pin:
-      mcp23xxx: mcp2
-      number: 15
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 2 -> mcp2 GPB6
-  - platform: gpio
-    name: "${prefix}_ZONE_18"
-    id: zone_18
-    pin:
-      mcp23xxx: mcp2
-      number: 14
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 3 -> mcp2 GPB5
-  - platform: gpio
-    name: "${prefix}_ZONE_19"
-    id: zone_19
-    pin:
-      mcp23xxx: mcp2
-      number: 13
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 4 -> mcp2 GPB4
-  - platform: gpio
-    name: "${prefix}_ZONE_20"
-    id: zone_20
-    pin:
-      mcp23xxx: mcp2
-      number: 12
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 5 -> mcp2 GPB3
-  - platform: gpio
-    name: "${prefix}_ZONE_21"
-    id: zone_21
-    pin:
-      mcp23xxx: mcp2
-      number: 11
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 6 -> mcp2 GPB2
-  - platform: gpio
-    name: "${prefix}_ZONE_22"
-    id: zone_22
-    pin:
-      mcp23xxx: mcp2
-      number: 10
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 7 -> mcp2 GPB1
-  - platform: gpio
-    name: "${prefix}_ZONE_23"
-    id: zone_23
-    pin:
-      mcp23xxx: mcp2
-      number: 9
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN15 terminal 8 -> mcp2 GPB0
-  - platform: gpio
-    name: "${prefix}_ZONE_24"
-    id: zone_24
-    pin:
-      mcp23xxx: mcp2
-      number: 8
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 1 -> mcp2 GPA7  # GPx7, see note at the top
-  - platform: gpio
-    name: "${prefix}_ZONE_25"
-    id: zone_25
-    pin:
-      mcp23xxx: mcp2
-      number: 7
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 2 -> mcp2 GPA6
-  - platform: gpio
-    name: "${prefix}_ZONE_26"
-    id: zone_26
-    pin:
-      mcp23xxx: mcp2
-      number: 6
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 3 -> mcp2 GPA5
-  - platform: gpio
-    name: "${prefix}_ZONE_27"
-    id: zone_27
-    pin:
-      mcp23xxx: mcp2
-      number: 5
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 4 -> mcp2 GPA4
-  - platform: gpio
-    name: "${prefix}_ZONE_28"
-    id: zone_28
-    pin:
-      mcp23xxx: mcp2
-      number: 4
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 5 -> mcp2 GPA3
-  - platform: gpio
-    name: "${prefix}_ZONE_29"
-    id: zone_29
-    pin:
-      mcp23xxx: mcp2
-      number: 3
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 6 -> mcp2 GPA2
-  - platform: gpio
-    name: "${prefix}_ZONE_30"
-    id: zone_30
-    pin:
-      mcp23xxx: mcp2
-      number: 2
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN16 terminal 7 -> mcp2 GPA1
-  - platform: gpio
-    name: "${prefix}_ZONE_31"
-    id: zone_31
-    pin:
-      mcp23xxx: mcp2
+      mcp23xxx: mcp1
       number: 1
       mode:
         input: true
@@ -484,10 +107,88 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN16 terminal 8 -> mcp2 GPA0
+  # INPUT 03 on the board: CN5 terminal 3 -> mcp1 GPA2
   - platform: gpio
-    name: "${prefix}_ZONE_32"
-    id: zone_32
+    name: "${prefix}_INPUT_03"
+    id: input_03
+    pin:
+      mcp23xxx: mcp1
+      number: 2
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 04 on the board: CN5 terminal 4 -> mcp1 GPA3
+  - platform: gpio
+    name: "${prefix}_INPUT_04"
+    id: input_04
+    pin:
+      mcp23xxx: mcp1
+      number: 3
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 05 on the board: CN5 terminal 5 -> mcp1 GPA4
+  - platform: gpio
+    name: "${prefix}_INPUT_05"
+    id: input_05
+    pin:
+      mcp23xxx: mcp1
+      number: 4
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 06 on the board: CN5 terminal 6 -> mcp1 GPA5
+  - platform: gpio
+    name: "${prefix}_INPUT_06"
+    id: input_06
+    pin:
+      mcp23xxx: mcp1
+      number: 5
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 07 on the board: CN5 terminal 7 -> mcp1 GPA6
+  - platform: gpio
+    name: "${prefix}_INPUT_07"
+    id: input_07
+    pin:
+      mcp23xxx: mcp1
+      number: 6
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 08 on the board: CN5 terminal 8 -> mcp1 GPA7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_08"
+    id: input_08
+    pin:
+      mcp23xxx: mcp1
+      number: 7
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 09 on the board: CN16 terminal 1 -> mcp2 GPA0
+  - platform: gpio
+    name: "${prefix}_INPUT_09"
+    id: input_09
     pin:
       mcp23xxx: mcp2
       number: 0
@@ -497,194 +198,12 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN20 terminal 1 -> mcp3 GPB7  # GPx7, see note at the top
+  # INPUT 10 on the board: CN16 terminal 2 -> mcp2 GPA1
   - platform: gpio
-    name: "${prefix}_ZONE_33"
-    id: zone_33
+    name: "${prefix}_INPUT_10"
+    id: input_10
     pin:
-      mcp23xxx: mcp3
-      number: 15
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 2 -> mcp3 GPB6
-  - platform: gpio
-    name: "${prefix}_ZONE_34"
-    id: zone_34
-    pin:
-      mcp23xxx: mcp3
-      number: 14
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 3 -> mcp3 GPB5
-  - platform: gpio
-    name: "${prefix}_ZONE_35"
-    id: zone_35
-    pin:
-      mcp23xxx: mcp3
-      number: 13
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 4 -> mcp3 GPB4
-  - platform: gpio
-    name: "${prefix}_ZONE_36"
-    id: zone_36
-    pin:
-      mcp23xxx: mcp3
-      number: 12
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 5 -> mcp3 GPB3
-  - platform: gpio
-    name: "${prefix}_ZONE_37"
-    id: zone_37
-    pin:
-      mcp23xxx: mcp3
-      number: 11
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 6 -> mcp3 GPB2
-  - platform: gpio
-    name: "${prefix}_ZONE_38"
-    id: zone_38
-    pin:
-      mcp23xxx: mcp3
-      number: 10
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 7 -> mcp3 GPB1
-  - platform: gpio
-    name: "${prefix}_ZONE_39"
-    id: zone_39
-    pin:
-      mcp23xxx: mcp3
-      number: 9
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN20 terminal 8 -> mcp3 GPB0
-  - platform: gpio
-    name: "${prefix}_ZONE_40"
-    id: zone_40
-    pin:
-      mcp23xxx: mcp3
-      number: 8
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 1 -> mcp3 GPA7  # GPx7, see note at the top
-  - platform: gpio
-    name: "${prefix}_ZONE_41"
-    id: zone_41
-    pin:
-      mcp23xxx: mcp3
-      number: 7
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 2 -> mcp3 GPA6
-  - platform: gpio
-    name: "${prefix}_ZONE_42"
-    id: zone_42
-    pin:
-      mcp23xxx: mcp3
-      number: 6
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 3 -> mcp3 GPA5
-  - platform: gpio
-    name: "${prefix}_ZONE_43"
-    id: zone_43
-    pin:
-      mcp23xxx: mcp3
-      number: 5
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 4 -> mcp3 GPA4
-  - platform: gpio
-    name: "${prefix}_ZONE_44"
-    id: zone_44
-    pin:
-      mcp23xxx: mcp3
-      number: 4
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 5 -> mcp3 GPA3
-  - platform: gpio
-    name: "${prefix}_ZONE_45"
-    id: zone_45
-    pin:
-      mcp23xxx: mcp3
-      number: 3
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 6 -> mcp3 GPA2
-  - platform: gpio
-    name: "${prefix}_ZONE_46"
-    id: zone_46
-    pin:
-      mcp23xxx: mcp3
-      number: 2
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN21 terminal 7 -> mcp3 GPA1
-  - platform: gpio
-    name: "${prefix}_ZONE_47"
-    id: zone_47
-    pin:
-      mcp23xxx: mcp3
+      mcp23xxx: mcp2
       number: 1
       mode:
         input: true
@@ -692,10 +211,88 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN21 terminal 8 -> mcp3 GPA0
+  # INPUT 11 on the board: CN16 terminal 3 -> mcp2 GPA2
   - platform: gpio
-    name: "${prefix}_ZONE_48"
-    id: zone_48
+    name: "${prefix}_INPUT_11"
+    id: input_11
+    pin:
+      mcp23xxx: mcp2
+      number: 2
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 12 on the board: CN16 terminal 4 -> mcp2 GPA3
+  - platform: gpio
+    name: "${prefix}_INPUT_12"
+    id: input_12
+    pin:
+      mcp23xxx: mcp2
+      number: 3
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 13 on the board: CN16 terminal 5 -> mcp2 GPA4
+  - platform: gpio
+    name: "${prefix}_INPUT_13"
+    id: input_13
+    pin:
+      mcp23xxx: mcp2
+      number: 4
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 14 on the board: CN16 terminal 6 -> mcp2 GPA5
+  - platform: gpio
+    name: "${prefix}_INPUT_14"
+    id: input_14
+    pin:
+      mcp23xxx: mcp2
+      number: 5
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 15 on the board: CN16 terminal 7 -> mcp2 GPA6
+  - platform: gpio
+    name: "${prefix}_INPUT_15"
+    id: input_15
+    pin:
+      mcp23xxx: mcp2
+      number: 6
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 16 on the board: CN16 terminal 8 -> mcp2 GPA7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_16"
+    id: input_16
+    pin:
+      mcp23xxx: mcp2
+      number: 7
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 17 on the board: CN21 terminal 1 -> mcp3 GPA0
+  - platform: gpio
+    name: "${prefix}_INPUT_17"
+    id: input_17
     pin:
       mcp23xxx: mcp3
       number: 0
@@ -705,194 +302,12 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN23 terminal 1 -> mcp4 GPB7  # GPx7, see note at the top
+  # INPUT 18 on the board: CN21 terminal 2 -> mcp3 GPA1
   - platform: gpio
-    name: "${prefix}_ZONE_49"
-    id: zone_49
+    name: "${prefix}_INPUT_18"
+    id: input_18
     pin:
-      mcp23xxx: mcp4
-      number: 15
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 2 -> mcp4 GPB6
-  - platform: gpio
-    name: "${prefix}_ZONE_50"
-    id: zone_50
-    pin:
-      mcp23xxx: mcp4
-      number: 14
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 3 -> mcp4 GPB5
-  - platform: gpio
-    name: "${prefix}_ZONE_51"
-    id: zone_51
-    pin:
-      mcp23xxx: mcp4
-      number: 13
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 4 -> mcp4 GPB4
-  - platform: gpio
-    name: "${prefix}_ZONE_52"
-    id: zone_52
-    pin:
-      mcp23xxx: mcp4
-      number: 12
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 5 -> mcp4 GPB3
-  - platform: gpio
-    name: "${prefix}_ZONE_53"
-    id: zone_53
-    pin:
-      mcp23xxx: mcp4
-      number: 11
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 6 -> mcp4 GPB2
-  - platform: gpio
-    name: "${prefix}_ZONE_54"
-    id: zone_54
-    pin:
-      mcp23xxx: mcp4
-      number: 10
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 7 -> mcp4 GPB1
-  - platform: gpio
-    name: "${prefix}_ZONE_55"
-    id: zone_55
-    pin:
-      mcp23xxx: mcp4
-      number: 9
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN23 terminal 8 -> mcp4 GPB0
-  - platform: gpio
-    name: "${prefix}_ZONE_56"
-    id: zone_56
-    pin:
-      mcp23xxx: mcp4
-      number: 8
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 1 -> mcp4 GPA7  # GPx7, see note at the top
-  - platform: gpio
-    name: "${prefix}_ZONE_57"
-    id: zone_57
-    pin:
-      mcp23xxx: mcp4
-      number: 7
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 2 -> mcp4 GPA6
-  - platform: gpio
-    name: "${prefix}_ZONE_58"
-    id: zone_58
-    pin:
-      mcp23xxx: mcp4
-      number: 6
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 3 -> mcp4 GPA5
-  - platform: gpio
-    name: "${prefix}_ZONE_59"
-    id: zone_59
-    pin:
-      mcp23xxx: mcp4
-      number: 5
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 4 -> mcp4 GPA4
-  - platform: gpio
-    name: "${prefix}_ZONE_60"
-    id: zone_60
-    pin:
-      mcp23xxx: mcp4
-      number: 4
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 5 -> mcp4 GPA3
-  - platform: gpio
-    name: "${prefix}_ZONE_61"
-    id: zone_61
-    pin:
-      mcp23xxx: mcp4
-      number: 3
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 6 -> mcp4 GPA2
-  - platform: gpio
-    name: "${prefix}_ZONE_62"
-    id: zone_62
-    pin:
-      mcp23xxx: mcp4
-      number: 2
-      mode:
-        input: true
-        pullup: true
-      inverted: false
-    filters:
-      - delayed_on_off: 50ms
-  # CN24 terminal 7 -> mcp4 GPA1
-  - platform: gpio
-    name: "${prefix}_ZONE_63"
-    id: zone_63
-    pin:
-      mcp23xxx: mcp4
+      mcp23xxx: mcp3
       number: 1
       mode:
         input: true
@@ -900,10 +315,88 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN24 terminal 8 -> mcp4 GPA0
+  # INPUT 19 on the board: CN21 terminal 3 -> mcp3 GPA2
   - platform: gpio
-    name: "${prefix}_ZONE_64"
-    id: zone_64
+    name: "${prefix}_INPUT_19"
+    id: input_19
+    pin:
+      mcp23xxx: mcp3
+      number: 2
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 20 on the board: CN21 terminal 4 -> mcp3 GPA3
+  - platform: gpio
+    name: "${prefix}_INPUT_20"
+    id: input_20
+    pin:
+      mcp23xxx: mcp3
+      number: 3
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 21 on the board: CN21 terminal 5 -> mcp3 GPA4
+  - platform: gpio
+    name: "${prefix}_INPUT_21"
+    id: input_21
+    pin:
+      mcp23xxx: mcp3
+      number: 4
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 22 on the board: CN21 terminal 6 -> mcp3 GPA5
+  - platform: gpio
+    name: "${prefix}_INPUT_22"
+    id: input_22
+    pin:
+      mcp23xxx: mcp3
+      number: 5
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 23 on the board: CN21 terminal 7 -> mcp3 GPA6
+  - platform: gpio
+    name: "${prefix}_INPUT_23"
+    id: input_23
+    pin:
+      mcp23xxx: mcp3
+      number: 6
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 24 on the board: CN21 terminal 8 -> mcp3 GPA7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_24"
+    id: input_24
+    pin:
+      mcp23xxx: mcp3
+      number: 7
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 25 on the board: CN24 terminal 1 -> mcp4 GPA0
+  - platform: gpio
+    name: "${prefix}_INPUT_25"
+    id: input_25
     pin:
       mcp23xxx: mcp4
       number: 0
@@ -913,10 +406,517 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN2 -> mcp5 GPB7  # GPx7, see note at the top
+  # INPUT 26 on the board: CN24 terminal 2 -> mcp4 GPA1
   - platform: gpio
-    name: "${prefix}_AUX_01"
-    id: aux_01
+    name: "${prefix}_INPUT_26"
+    id: input_26
+    pin:
+      mcp23xxx: mcp4
+      number: 1
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 27 on the board: CN24 terminal 3 -> mcp4 GPA2
+  - platform: gpio
+    name: "${prefix}_INPUT_27"
+    id: input_27
+    pin:
+      mcp23xxx: mcp4
+      number: 2
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 28 on the board: CN24 terminal 4 -> mcp4 GPA3
+  - platform: gpio
+    name: "${prefix}_INPUT_28"
+    id: input_28
+    pin:
+      mcp23xxx: mcp4
+      number: 3
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 29 on the board: CN24 terminal 5 -> mcp4 GPA4
+  - platform: gpio
+    name: "${prefix}_INPUT_29"
+    id: input_29
+    pin:
+      mcp23xxx: mcp4
+      number: 4
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 30 on the board: CN24 terminal 6 -> mcp4 GPA5
+  - platform: gpio
+    name: "${prefix}_INPUT_30"
+    id: input_30
+    pin:
+      mcp23xxx: mcp4
+      number: 5
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 31 on the board: CN24 terminal 7 -> mcp4 GPA6
+  - platform: gpio
+    name: "${prefix}_INPUT_31"
+    id: input_31
+    pin:
+      mcp23xxx: mcp4
+      number: 6
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 32 on the board: CN24 terminal 8 -> mcp4 GPA7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_32"
+    id: input_32
+    pin:
+      mcp23xxx: mcp4
+      number: 7
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 33 on the board: CN4 terminal 1 -> mcp1 GPB7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_33"
+    id: input_33
+    pin:
+      mcp23xxx: mcp1
+      number: 15
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 34 on the board: CN4 terminal 2 -> mcp1 GPB6
+  - platform: gpio
+    name: "${prefix}_INPUT_34"
+    id: input_34
+    pin:
+      mcp23xxx: mcp1
+      number: 14
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 35 on the board: CN4 terminal 3 -> mcp1 GPB5
+  - platform: gpio
+    name: "${prefix}_INPUT_35"
+    id: input_35
+    pin:
+      mcp23xxx: mcp1
+      number: 13
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 36 on the board: CN4 terminal 4 -> mcp1 GPB4
+  - platform: gpio
+    name: "${prefix}_INPUT_36"
+    id: input_36
+    pin:
+      mcp23xxx: mcp1
+      number: 12
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 37 on the board: CN4 terminal 5 -> mcp1 GPB3
+  - platform: gpio
+    name: "${prefix}_INPUT_37"
+    id: input_37
+    pin:
+      mcp23xxx: mcp1
+      number: 11
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 38 on the board: CN4 terminal 6 -> mcp1 GPB2
+  - platform: gpio
+    name: "${prefix}_INPUT_38"
+    id: input_38
+    pin:
+      mcp23xxx: mcp1
+      number: 10
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 39 on the board: CN4 terminal 7 -> mcp1 GPB1
+  - platform: gpio
+    name: "${prefix}_INPUT_39"
+    id: input_39
+    pin:
+      mcp23xxx: mcp1
+      number: 9
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 40 on the board: CN4 terminal 8 -> mcp1 GPB0
+  - platform: gpio
+    name: "${prefix}_INPUT_40"
+    id: input_40
+    pin:
+      mcp23xxx: mcp1
+      number: 8
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 41 on the board: CN15 terminal 1 -> mcp2 GPB7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_41"
+    id: input_41
+    pin:
+      mcp23xxx: mcp2
+      number: 15
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 42 on the board: CN15 terminal 2 -> mcp2 GPB6
+  - platform: gpio
+    name: "${prefix}_INPUT_42"
+    id: input_42
+    pin:
+      mcp23xxx: mcp2
+      number: 14
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 43 on the board: CN15 terminal 3 -> mcp2 GPB5
+  - platform: gpio
+    name: "${prefix}_INPUT_43"
+    id: input_43
+    pin:
+      mcp23xxx: mcp2
+      number: 13
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 44 on the board: CN15 terminal 4 -> mcp2 GPB4
+  - platform: gpio
+    name: "${prefix}_INPUT_44"
+    id: input_44
+    pin:
+      mcp23xxx: mcp2
+      number: 12
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 45 on the board: CN15 terminal 5 -> mcp2 GPB3
+  - platform: gpio
+    name: "${prefix}_INPUT_45"
+    id: input_45
+    pin:
+      mcp23xxx: mcp2
+      number: 11
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 46 on the board: CN15 terminal 6 -> mcp2 GPB2
+  - platform: gpio
+    name: "${prefix}_INPUT_46"
+    id: input_46
+    pin:
+      mcp23xxx: mcp2
+      number: 10
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 47 on the board: CN15 terminal 7 -> mcp2 GPB1
+  - platform: gpio
+    name: "${prefix}_INPUT_47"
+    id: input_47
+    pin:
+      mcp23xxx: mcp2
+      number: 9
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 48 on the board: CN15 terminal 8 -> mcp2 GPB0
+  - platform: gpio
+    name: "${prefix}_INPUT_48"
+    id: input_48
+    pin:
+      mcp23xxx: mcp2
+      number: 8
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 49 on the board: CN20 terminal 1 -> mcp3 GPB7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_49"
+    id: input_49
+    pin:
+      mcp23xxx: mcp3
+      number: 15
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 50 on the board: CN20 terminal 2 -> mcp3 GPB6
+  - platform: gpio
+    name: "${prefix}_INPUT_50"
+    id: input_50
+    pin:
+      mcp23xxx: mcp3
+      number: 14
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 51 on the board: CN20 terminal 3 -> mcp3 GPB5
+  - platform: gpio
+    name: "${prefix}_INPUT_51"
+    id: input_51
+    pin:
+      mcp23xxx: mcp3
+      number: 13
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 52 on the board: CN20 terminal 4 -> mcp3 GPB4
+  - platform: gpio
+    name: "${prefix}_INPUT_52"
+    id: input_52
+    pin:
+      mcp23xxx: mcp3
+      number: 12
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 53 on the board: CN20 terminal 5 -> mcp3 GPB3
+  - platform: gpio
+    name: "${prefix}_INPUT_53"
+    id: input_53
+    pin:
+      mcp23xxx: mcp3
+      number: 11
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 54 on the board: CN20 terminal 6 -> mcp3 GPB2
+  - platform: gpio
+    name: "${prefix}_INPUT_54"
+    id: input_54
+    pin:
+      mcp23xxx: mcp3
+      number: 10
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 55 on the board: CN20 terminal 7 -> mcp3 GPB1
+  - platform: gpio
+    name: "${prefix}_INPUT_55"
+    id: input_55
+    pin:
+      mcp23xxx: mcp3
+      number: 9
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 56 on the board: CN20 terminal 8 -> mcp3 GPB0
+  - platform: gpio
+    name: "${prefix}_INPUT_56"
+    id: input_56
+    pin:
+      mcp23xxx: mcp3
+      number: 8
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 57 on the board: CN23 terminal 1 -> mcp4 GPB7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_57"
+    id: input_57
+    pin:
+      mcp23xxx: mcp4
+      number: 15
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 58 on the board: CN23 terminal 2 -> mcp4 GPB6
+  - platform: gpio
+    name: "${prefix}_INPUT_58"
+    id: input_58
+    pin:
+      mcp23xxx: mcp4
+      number: 14
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 59 on the board: CN23 terminal 3 -> mcp4 GPB5
+  - platform: gpio
+    name: "${prefix}_INPUT_59"
+    id: input_59
+    pin:
+      mcp23xxx: mcp4
+      number: 13
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 60 on the board: CN23 terminal 4 -> mcp4 GPB4
+  - platform: gpio
+    name: "${prefix}_INPUT_60"
+    id: input_60
+    pin:
+      mcp23xxx: mcp4
+      number: 12
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 61 on the board: CN23 terminal 5 -> mcp4 GPB3
+  - platform: gpio
+    name: "${prefix}_INPUT_61"
+    id: input_61
+    pin:
+      mcp23xxx: mcp4
+      number: 11
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 62 on the board: CN23 terminal 6 -> mcp4 GPB2
+  - platform: gpio
+    name: "${prefix}_INPUT_62"
+    id: input_62
+    pin:
+      mcp23xxx: mcp4
+      number: 10
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 63 on the board: CN23 terminal 7 -> mcp4 GPB1
+  - platform: gpio
+    name: "${prefix}_INPUT_63"
+    id: input_63
+    pin:
+      mcp23xxx: mcp4
+      number: 9
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 64 on the board: CN23 terminal 8 -> mcp4 GPB0
+  - platform: gpio
+    name: "${prefix}_INPUT_64"
+    id: input_64
+    pin:
+      mcp23xxx: mcp4
+      number: 8
+      mode:
+        input: true
+        pullup: true
+      inverted: false
+    filters:
+      - delayed_on_off: 50ms
+  # INPUT 65 on the board: CN2 -> mcp5 GPB7  # GPx7, see note at the top
+  - platform: gpio
+    name: "${prefix}_INPUT_65"
+    id: input_65
     pin:
       mcp23xxx: mcp5
       number: 15
@@ -926,10 +926,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN3 -> mcp5 GPB6
+  # INPUT 66 on the board: CN3 -> mcp5 GPB6
   - platform: gpio
-    name: "${prefix}_AUX_02"
-    id: aux_02
+    name: "${prefix}_INPUT_66"
+    id: input_66
     pin:
       mcp23xxx: mcp5
       number: 14
@@ -939,10 +939,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN7 -> mcp5 GPB5
+  # INPUT 67 on the board: CN7 -> mcp5 GPB5
   - platform: gpio
-    name: "${prefix}_AUX_03"
-    id: aux_03
+    name: "${prefix}_INPUT_67"
+    id: input_67
     pin:
       mcp23xxx: mcp5
       number: 13
@@ -952,10 +952,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN8 -> mcp5 GPB4
+  # INPUT 68 on the board: CN8 -> mcp5 GPB4
   - platform: gpio
-    name: "${prefix}_AUX_04"
-    id: aux_04
+    name: "${prefix}_INPUT_68"
+    id: input_68
     pin:
       mcp23xxx: mcp5
       number: 12
@@ -965,10 +965,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN9 -> mcp5 GPB3
+  # INPUT 69 on the board: CN9 -> mcp5 GPB3
   - platform: gpio
-    name: "${prefix}_AUX_05"
-    id: aux_05
+    name: "${prefix}_INPUT_69"
+    id: input_69
     pin:
       mcp23xxx: mcp5
       number: 11
@@ -978,10 +978,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN11 -> mcp5 GPB2
+  # INPUT 70 on the board: CN11 -> mcp5 GPB2
   - platform: gpio
-    name: "${prefix}_AUX_06"
-    id: aux_06
+    name: "${prefix}_INPUT_70"
+    id: input_70
     pin:
       mcp23xxx: mcp5
       number: 10
@@ -991,10 +991,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN12 -> mcp5 GPB1
+  # INPUT 71 on the board: CN12 -> mcp5 GPB1
   - platform: gpio
-    name: "${prefix}_AUX_07"
-    id: aux_07
+    name: "${prefix}_INPUT_71"
+    id: input_71
     pin:
       mcp23xxx: mcp5
       number: 9
@@ -1004,10 +1004,10 @@ binary_sensor:
       inverted: false
     filters:
       - delayed_on_off: 50ms
-  # CN14 -> mcp5 GPB0
+  # INPUT 72 on the board: CN14 -> mcp5 GPB0
   - platform: gpio
-    name: "${prefix}_AUX_08"
-    id: aux_08
+    name: "${prefix}_INPUT_72"
+    id: input_72
     pin:
       mcp23xxx: mcp5
       number: 8
@@ -1019,84 +1019,84 @@ binary_sensor:
       - delayed_on_off: 50ms
 
 switch:
-  # CN1 -> mcp5 GPA0
+  # RELAY 01 on the board: CN22 (RELAY8, Q8) -> mcp5 GPA7
   - platform: gpio
     name: "${prefix}_RELAY_01"
     id: relay_01
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 0
+      number: 7
       mode:
         output: true
-  # CN6 -> mcp5 GPA1
+  # RELAY 02 on the board: CN19 (RELAY7, Q7) -> mcp5 GPA6
   - platform: gpio
     name: "${prefix}_RELAY_02"
     id: relay_02
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 1
+      number: 6
       mode:
         output: true
-  # CN10 -> mcp5 GPA2
+  # RELAY 03 on the board: CN18 (RELAY6, Q6) -> mcp5 GPA5
   - platform: gpio
     name: "${prefix}_RELAY_03"
     id: relay_03
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 2
+      number: 5
       mode:
         output: true
-  # CN13 -> mcp5 GPA3
+  # RELAY 04 on the board: CN17 (RELAY5, Q5) -> mcp5 GPA4
   - platform: gpio
     name: "${prefix}_RELAY_04"
     id: relay_04
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 3
+      number: 4
       mode:
         output: true
-  # CN17 -> mcp5 GPA4
+  # RELAY 05 on the board: CN13 (RELAY4, Q4) -> mcp5 GPA3
   - platform: gpio
     name: "${prefix}_RELAY_05"
     id: relay_05
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 4
+      number: 3
       mode:
         output: true
-  # CN18 -> mcp5 GPA5
+  # RELAY 06 on the board: CN10 (RELAY3, Q3) -> mcp5 GPA2
   - platform: gpio
     name: "${prefix}_RELAY_06"
     id: relay_06
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 5
+      number: 2
       mode:
         output: true
-  # CN19 -> mcp5 GPA6
+  # RELAY 07 on the board: CN6 (RELAY2, Q2) -> mcp5 GPA1
   - platform: gpio
     name: "${prefix}_RELAY_07"
     id: relay_07
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 6
+      number: 1
       mode:
         output: true
-  # CN22 -> mcp5 GPA7
+  # RELAY 08 on the board: CN1 (RELAY1, Q1) -> mcp5 GPA0
   - platform: gpio
     name: "${prefix}_RELAY_08"
     id: relay_08
     restore_mode: ALWAYS_OFF
     pin:
       mcp23xxx: mcp5
-      number: 7
+      number: 0
       mode:
         output: true
   - platform: template

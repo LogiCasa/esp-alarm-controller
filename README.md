@@ -52,7 +52,7 @@ and puts all settings in one place.
 | **Power** | 12 VDC from a power supply with battery backup |
 | **Network** | Ethernet (RJ45) |
 | **Also** | Enclosure temperature sensor and fan output |
-| **In Home Assistant** | 72 binary sensors, 8 switches, temperature, fan, IP and MAC address |
+| **In Home Assistant** | `INPUT_01`–`72` and `RELAY_01`–`08`, numbered exactly as printed on the board |
 
 ---
 
@@ -82,9 +82,8 @@ You now have these entities:
 
 | Entity | Type | Meaning |
 |---|---|---|
-| `alarm_ZONE_01` … `alarm_ZONE_64` | binary sensor | The 64 zones. **On = loop open** (door open, detector in alarm) |
-| `alarm_AUX_01` … `alarm_AUX_08` | binary sensor | The 8 extra inputs, same logic |
-| `alarm_RELAY_01` … `alarm_RELAY_08` | switch | The relay outputs |
+| `alarm_INPUT_01` … `alarm_INPUT_72` | binary sensor | The 72 inputs, numbered as on the board. **On = loop open** (door open, detector in alarm) |
+| `alarm_RELAY_01` … `alarm_RELAY_08` | switch | The relay outputs, numbered as on the board |
 | `Enclosure temperature` | sensor | Temperature inside the enclosure |
 | `Enclosure fan`, `Fan automatic`, `Fan start temperature` | fan / config | The fan starts automatically at the set temperature and stops 5 °C lower |
 | `ESP IP Address`, `ESP MAC Address`, `Uptime` | diagnostic | Network and status information |
@@ -93,7 +92,7 @@ You now have these entities:
 
 ## Set up Alarmo
 
-1. **Name your zones.** Open each `alarm_ZONE_xx` in Home Assistant and give it a clear name, such as *Front door* or *Motion living room*.
+1. **Name your inputs.** Open each `alarm_INPUT_xx` in Home Assistant and give it a clear name, such as *Front door* or *Motion living room*.
    Under **Show as**, choose the right type (door, window, motion, smoke, tamper). Alarmo uses this type to suggest sensible settings.
    You can keep the entity ID; renaming the entity ID breaks nothing in the controller.
 2. **Add the sensors in Alarmo** (Alarmo → Sensors). Per sensor you choose the modes in which it is armed, whether it uses the entry delay,
@@ -118,27 +117,25 @@ Each input is an optocoupler. It is **closed** when its input terminal is connec
 
 ## Terminal overview
 
-The 16-pole spring terminal blocks have two levels: input *k* is pin 2k−1, the +12 V for that input is pin 2k.
+The entity numbers are the numbers printed on the board.
 
-| Connector | Zones | | Connector | Zones |
-|---|---|---|---|---|
-| CN4 | ZONE_01 – 08 | | CN5 | ZONE_09 – 16 |
-| CN15 | ZONE_17 – 24 | | CN16 | ZONE_25 – 32 |
-| CN20 | ZONE_33 – 40 | | CN21 | ZONE_41 – 48 |
-| CN23 | ZONE_49 – 56 | | CN24 | ZONE_57 – 64 |
+| Inputs | Where on the board | Connector |
+|---|---|---|
+| INPUT 01 – 08 | Top row, 1st block, numbered left to right | CN5 |
+| INPUT 09 – 16 | Top row, 2nd block | CN16 |
+| INPUT 17 – 24 | Top row, 3rd block | CN21 |
+| INPUT 25 – 32 | Top row, 4th block | CN24 |
+| INPUT 33 – 40 | Bottom row, 1st block | CN4 |
+| INPUT 41 – 48 | Bottom row, 2nd block | CN15 |
+| INPUT 49 – 56 | Bottom row, 3rd block | CN20 |
+| INPUT 57 – 64 | Bottom row, 4th block | CN23 |
+| INPUT 65 – 72 | 2-pole connectors on the left edge, top to bottom | CN2, CN3, CN7, CN8, CN9, CN11, CN12, CN14 |
 
-| Extra input | Connector | | Relay | Connector |
-|---|---|---|---|---|
-| AUX_01 | CN2 | | RELAY_01 | CN1 |
-| AUX_02 | CN3 | | RELAY_02 | CN6 |
-| AUX_03 | CN7 | | RELAY_03 | CN10 |
-| AUX_04 | CN8 | | RELAY_04 | CN13 |
-| AUX_05 | CN9 | | RELAY_05 | CN17 |
-| AUX_06 | CN11 | | RELAY_06 | CN18 |
-| AUX_07 | CN12 | | RELAY_07 | CN19 |
-| AUX_08 | CN14 | | RELAY_08 | CN22 |
+Each input of a terminal block has its own +12 V terminal on the other level of the block.
 
-> ZONE_01, 09, 17, 25, 33, 41, 49, 57 and AUX_01 use pin GPA7 or GPB7 of an MCP23017. The latest datasheet lists these pins as
+RELAY 01 – 08 are numbered from left to right as printed on the board. Each relay connector is marked NC, COM, NO.
+
+> INPUT 08, 16, 24, 32, 33, 41, 49, 57 and 65 use pin GPA7 or GPB7 of an MCP23017. The latest datasheet lists these pins as
 > output-only. They work as inputs, but prefer them for less critical detectors.
 
 ---
@@ -181,8 +178,8 @@ when Home Assistant is away, so a siren that is sounding keeps sounding while Ho
 | The LED stays **red** | Check the network cable, and that Home Assistant is running and on the same network. |
 | The controller does not start after a power cut | The DIP switch is still in FLASH mode. Set it to BOOT. |
 | Home Assistant asks for an **encryption key** | Open the controller in the ESPHome Device Builder, choose *Show API key*, and paste it in. |
-| A zone is always **on** | The loop is open: check the wiring between the input terminal and its +12 V terminal. Unused inputs are always on. |
-| A zone is always **off** | The loop is permanently closed, or the contact is normally open (NO). Use an NC contact. |
+| An input is always **on** | The loop is open: check the wiring between the input terminal and its +12 V terminal. Unused inputs are always on. |
+| An input is always **off** | The loop is permanently closed, or the contact is normally open (NO). Use an NC contact. |
 | A detector has no power | Check the fault LED of its sensor power group. A lit LED means the resettable fuse tripped: look for a short circuit in that cable. |
 
 ---
