@@ -1135,8 +1135,9 @@ output:
 
 # Status LED: blue = connected to Home Assistant, red = not connected.
 light:
-  - platform: neopixelbus
-    variant: WS2812X
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: 4
     num_leds: 1
     name: "Status LED"

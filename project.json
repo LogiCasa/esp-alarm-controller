@@ -1,7 +1,7 @@
 {
   "repo": "LogiCasa/esp-alarm-controller",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "ref": "main",
   "factory_api_key": "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw=",
-  "esphome_version": "2026.11.3"
+  "esphome_version": "2026.12.1"
 }

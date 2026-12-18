@@ -1,12 +1,12 @@
 # GENERATED FILE - do not edit by hand.
 # Source: src/common.yaml + src/network-ethernet.yaml. Rebuild with: python tools/build_yaml.py
 #
-# Logi.casa Alarm Controller, ethernet variant, version 0.1.1.
+# Logi.casa Alarm Controller, ethernet variant, version 0.1.2.
 # All alarm logic (zones, delays, modes, sirens) is configured in Home Assistant with Alarmo.
 # Contains no private secrets. Your own API key is created when you take control in ESPHome Builder.
 
 substitutions:
-  project_version: "0.1.1"
+  project_version: "0.1.2"
   # Public factory key, only used until you "Take Control" in ESPHome Builder.
   factory_api_key: "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw="
   device_name: logicasa-alarm
@@ -1153,8 +1153,9 @@ output:
 
 # Status LED: blue = connected to Home Assistant, red = not connected.
 light:
-  - platform: neopixelbus
-    variant: WS2812X
+  - platform: esp32_rmt_led_strip
+    chipset: WS2812
+    channel_colors: GRB
     pin: 4
     num_leds: 1
     name: "Status LED"
