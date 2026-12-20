@@ -1,12 +1,12 @@
 # GENERATED FILE - do not edit by hand.
 # Source: src/common.yaml + src/network-ethernet.yaml. Rebuild with: python tools/build_yaml.py
 #
-# Logi.casa Alarm Controller, ethernet variant, version 0.1.4.
+# Logi.casa Alarm Controller, ethernet variant, version 0.1.5.
 # All alarm logic (zones, delays, modes, sirens) is configured in Home Assistant with Alarmo.
 # Contains no private secrets. Your own API key is created when you take control in ESPHome Builder.
 
 substitutions:
-  project_version: "0.1.4"
+  project_version: "0.1.5"
   # Public factory key, only used until you "Take Control" in ESPHome Builder.
   factory_api_key: "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw="
   device_name: logicasa-alarm
@@ -1131,7 +1131,7 @@ sensor:
           if (!id(fan_auto).state) return;
           float start = id(fan_start_temp).state;
           if (x >= start && !id(enclosure_fan).state) {
-            auto call = id(enclosure_fan).turn_on(); call.set_speed(100); call.perform();
+            id(enclosure_fan).turn_on().perform();
           } else if (x <= start - 5.0f && id(enclosure_fan).state) {
             id(enclosure_fan).turn_off().perform();
           }
@@ -1140,48 +1140,17 @@ sensor:
     entity_category: diagnostic
 
 fan:
-  - platform: speed
+  - platform: binary
     name: "Enclosure fan"
     id: enclosure_fan
-    output: fan_pwm
+    output: fan_out
 
-# Fan driver: a low-side MOSFET switches the fan supply. Plain 2/3-wire fans have their own
-# commutation chip and do not start when their supply is chopped at 25 kHz (they whine instead),
-# so the supply is pulsed at 100 Hz. Below 30 % a fan usually does not turn, so any speed above
-# 0 is mapped to 30-100 %. Each start gets a 2 s kick at 100 % before dropping to the set speed.
+# Fan driver: a low-side MOSFET switches the fan supply. Plain 2/3-wire fans hum when their
+# supply is chopped with PWM, so the fan is simply switched on or off.
 output:
-  - platform: ledc
-    id: fan_pwm_raw
+  - platform: gpio
+    id: fan_out
     pin: GPIO14
-    frequency: 100Hz
-  - platform: template
-    id: fan_pwm
-    type: float
-    min_power: 0.30
-    zero_means_zero: true
-    write_action:
-      - lambda: |-
-          id(fan_target) = state;
-          if (state <= 0.0f) {
-            id(fan_kick).stop();
-            id(fan_running) = false;
-            id(fan_pwm_raw).set_level(0.0f);
-          } else if (!id(fan_running)) {
-            id(fan_running) = true;
-            id(fan_kick).execute();
-          } else if (!id(fan_kick).is_running()) {
-            id(fan_pwm_raw).set_level(state);
-          }
-
-script:
-  - id: fan_kick
-    mode: restart
-    then:
-      - output.set_level:
-          id: fan_pwm_raw
-          level: 100%
-      - delay: 2s
-      - lambda: 'id(fan_pwm_raw).set_level(id(fan_target));'
 
 # Status LED: blue = connected to Home Assistant, red = not connected.
 light:
@@ -1195,12 +1164,6 @@ light:
     internal: true
 
 globals:
-  - id: fan_target
-    type: float
-    initial_value: "0.0"
-  - id: fan_running
-    type: bool
-    initial_value: "false"
   - id: led_ha
     type: int
     initial_value: "-1"
