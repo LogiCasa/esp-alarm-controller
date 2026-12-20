@@ -1,12 +1,12 @@
 # GENERATED FILE - do not edit by hand.
 # Source: src/common.yaml + src/network-ethernet.yaml. Rebuild with: python tools/build_yaml.py
 #
-# Logi.casa Alarm Controller, ethernet variant, version 0.1.6.
+# Logi.casa Alarm Controller, ethernet variant, version 0.1.7.
 # All alarm logic (zones, delays, modes, sirens) is configured in Home Assistant with Alarmo.
 # Contains no private secrets. Your own API key is created when you take control in ESPHome Builder.
 
 substitutions:
-  project_version: "0.1.6"
+  project_version: "0.1.7"
   # Public factory key, only used until you "Take Control" in ESPHome Builder.
   factory_api_key: "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw="
   device_name: logicasa-alarm
@@ -35,13 +35,6 @@ text_sensor:
       name: "ESP IP Address"
     mac_address:
       name: "ESP MAC Address"
-  # Uptime as readable text in Home Assistant, e.g. "12d 3h 45m 10s".
-  - platform: uptime
-    name: "Uptime"
-    entity_category: diagnostic
-    update_interval: 60s
-    format:
-      separator: " "
 
 esphome:
   min_version: 2026.9.0
@@ -1142,6 +1135,17 @@ sensor:
           } else if (x <= start - 5.0f && id(enclosure_fan).state) {
             id(enclosure_fan).turn_off().perform();
           }
+
+  # Time of the last boot. Home Assistant shows it as "3 days ago".
+  - platform: uptime
+    type: timestamp
+    name: "Uptime"
+    entity_category: diagnostic
+
+# Clock from Home Assistant, needed for the boot timestamp above.
+time:
+  - platform: homeassistant
+    id: ha_time
 
 fan:
   - platform: binary

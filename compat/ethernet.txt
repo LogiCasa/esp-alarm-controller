@@ -73,6 +73,7 @@ binary_sensor: alarm_INPUT_72
 button: Reboot alarm
 light: Status LED
 sensor: Enclosure temperature
+sensor: Uptime
 switch: Fan automatic
 switch: alarm_RELAY_01
 switch: alarm_RELAY_02
@@ -84,4 +85,3 @@ switch: alarm_RELAY_07
 switch: alarm_RELAY_08
 text_sensor: ESP IP Address
 text_sensor: ESP MAC Address
-text_sensor: Uptime

@@ -1119,6 +1119,17 @@ sensor:
             id(enclosure_fan).turn_off().perform();
           }
 
+  # Time of the last boot. Home Assistant shows it as "3 days ago".
+  - platform: uptime
+    type: timestamp
+    name: "Uptime"
+    entity_category: diagnostic
+
+# Clock from Home Assistant, needed for the boot timestamp above.
+time:
+  - platform: homeassistant
+    id: ha_time
+
 fan:
   - platform: binary
     name: "Enclosure fan"
