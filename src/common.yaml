@@ -1118,9 +1118,6 @@ sensor:
           } else if (x <= start - 5.0f && id(enclosure_fan).state) {
             id(enclosure_fan).turn_off().perform();
           }
-  - platform: uptime
-    name: "Uptime"
-    entity_category: diagnostic
 
 fan:
   - platform: binary

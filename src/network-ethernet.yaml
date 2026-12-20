@@ -19,3 +19,10 @@ text_sensor:
       name: "ESP IP Address"
     mac_address:
       name: "ESP MAC Address"
+  # Uptime as readable text in Home Assistant, e.g. "12d 3h 45m 10s".
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+    update_interval: 60s
+    format:
+      separator: " "
