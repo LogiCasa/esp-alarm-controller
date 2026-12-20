@@ -1,12 +1,12 @@
 # GENERATED FILE - do not edit by hand.
 # Source: src/common.yaml + src/network-ethernet.yaml. Rebuild with: python tools/build_yaml.py
 #
-# Logi.casa Alarm Controller, ethernet variant, version 0.1.2.
+# Logi.casa Alarm Controller, ethernet variant, version 0.1.3.
 # All alarm logic (zones, delays, modes, sirens) is configured in Home Assistant with Alarmo.
 # Contains no private secrets. Your own API key is created when you take control in ESPHome Builder.
 
 substitutions:
-  project_version: "0.1.2"
+  project_version: "0.1.3"
   # Public factory key, only used until you "Take Control" in ESPHome Builder.
   factory_api_key: "DeNJb46n6zjQLsBiUrv5snRqwwGLnCMVtaPzg6cmBKw="
   device_name: logicasa-alarm
@@ -923,7 +923,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 66 on the board: CN3 -> mcp5 GPB6
@@ -936,7 +936,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 67 on the board: CN7 -> mcp5 GPB5
@@ -949,7 +949,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 68 on the board: CN8 -> mcp5 GPB4
@@ -962,7 +962,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 69 on the board: CN9 -> mcp5 GPB3
@@ -975,7 +975,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 70 on the board: CN11 -> mcp5 GPB2
@@ -988,7 +988,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 71 on the board: CN12 -> mcp5 GPB1
@@ -1001,7 +1001,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 72 on the board: CN14 -> mcp5 GPB0
@@ -1014,7 +1014,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
 

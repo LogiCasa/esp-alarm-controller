@@ -5,7 +5,8 @@
 # All alarm logic (zones, delays, modes, 24h sensors, sirens) is configured in
 # Home Assistant with Alarmo. This controller only provides the inputs and outputs.
 #
-#   ${prefix}_INPUT_01..72  binary_sensor  ON = loop OPEN (door open / alarm), OFF = loop closed
+#   ${prefix}_INPUT_01..64  binary_sensor  ON = loop OPEN (door open / alarm), OFF = loop closed
+#   ${prefix}_INPUT_65..72  binary_sensor  ON = contact CLOSED (connected), OFF = contact open
 #   ${prefix}_RELAY_01..08  switch         relay outputs (sirens, strobes)
 # The numbers are the numbers printed on the board: inputs 01-64 on the terminal blocks,
 # INPUT 65-72 on the 2-pole connectors, RELAY 01-08 from left to right.
@@ -905,7 +906,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 66 on the board: CN3 -> mcp5 GPB6
@@ -918,7 +919,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 67 on the board: CN7 -> mcp5 GPB5
@@ -931,7 +932,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 68 on the board: CN8 -> mcp5 GPB4
@@ -944,7 +945,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 69 on the board: CN9 -> mcp5 GPB3
@@ -957,7 +958,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 70 on the board: CN11 -> mcp5 GPB2
@@ -970,7 +971,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 71 on the board: CN12 -> mcp5 GPB1
@@ -983,7 +984,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
   # INPUT 72 on the board: CN14 -> mcp5 GPB0
@@ -996,7 +997,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: false
+      inverted: true
     filters:
       - delayed_on_off: 50ms
 
